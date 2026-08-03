@@ -6,8 +6,10 @@
  * 1. Arrive → see calm hero with rain video
  * 2. Read what Mesmer is: a hypnosis session written and recorded for your
  *    specific problem, not a generic track
- * 3. Conversion CTA fades in shortly after load
- * 4. Tap CTA → route to appropriate app store
+ * 3. Store badges fade in shortly after load
+ * 4. Tap a badge → App Store or Google Play
+ * 5. Below the badges, a secondary book card links to /book for anyone not
+ *    ready to install the app
  *
  * Goal: User understands the offer immediately, then is invited to the app —
  * never pushed.
@@ -42,15 +44,34 @@ import ConversionCTA from '../components/ConversionCTA.astro';
         <ConversionCTA />
       </div>
 
-      <!-- Secondary, understated link to the book -->
-      <p class="mt-8 opacity-0 animate-fade-in-slow">
+      <!-- Secondary book card - visible, but clearly below the app CTA -->
+      <div class="mt-16 opacity-0 animate-fade-in-slow">
         <a
           href="/book"
-          class="text-sm text-cream-300/70 hover:text-cream-100 transition-colors duration-300"
+          class="flex items-center gap-5 max-w-md mx-auto p-4 rounded-lg opacity-90 hover:opacity-100 hover:bg-cream-100/5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-dark-900"
         >
-          I also wrote a book →
+          <img
+            src="/Nobody_Gets_Knocked_Out_Cover_thumb.png"
+            alt="Nobody Gets Knocked Out book cover"
+            class="h-24 w-auto flex-shrink-0 rounded-md shadow-lg shadow-black/40"
+            width="183"
+            height="288"
+            loading="lazy"
+          />
+
+          <div class="text-left">
+            <p class="text-[0.6875rem] uppercase tracking-widest text-cream-300/50">
+              I also wrote a book
+            </p>
+            <p class="mt-1 text-cream-100 font-light">
+              Nobody Gets Knocked Out
+            </p>
+            <p class="mt-1 text-sm text-cream-300/70 font-light">
+              Self-hypnosis without the pocket watch, the cape, or the nonsense.
+            </p>
+          </div>
         </a>
-      </p>
+      </div>
     </div>
   </main>
 
@@ -65,7 +86,7 @@ import ConversionCTA from '../components/ConversionCTA.astro';
       <span class="text-cream-300/30">·</span>
       <a href="/Privacy" class="hover:text-cream-100 transition-colors duration-300">Privacy</a>
       <span class="text-cream-300/30">·</span>
-      <span>© 2025 Mesmer LLC</span>
+      <span>© 2026 Mesmer LLC</span>
     </div>
     <p class="mt-2 text-[0.6875rem] text-cream-300/40">
       Google Play is a trademark of Google LLC.
