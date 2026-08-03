@@ -17,7 +17,10 @@ import VideoBackground from '../components/VideoBackground.astro';
 import ConversionCTA from '../components/ConversionCTA.astro';
 ---
 
-<BaseLayout title="Mesmer — Custom Hypnosis Sessions, Made For You">
+<BaseLayout
+  title="Mesmer — Custom Hypnosis, Made For You"
+  description="Tell Mesmer what's keeping you stuck. It writes the script, records it in the voice you pick, and your custom hypnosis session is in your library minutes later."
+>
   <VideoBackground />
 
   <!-- Single-page experience: Hero + CTA in one viewport -->
@@ -25,13 +28,13 @@ import ConversionCTA from '../components/ConversionCTA.astro';
     <div class="max-w-2xl mx-auto text-center">
       <!-- Headline -->
       <h1 class="text-hero font-light text-cream-100 opacity-0 animate-fade-in">
-        Hypnosis built for your problem, not everyone's.
+        Custom hypnosis, made for you.
       </h1>
 
       <!-- Subheadline -->
       <p class="mt-4 md:mt-6 text-sub text-cream-200 font-light opacity-0 animate-fade-in-delayed">
-        Tell Mesmer what's keeping you up or winding you up, and it writes and
-        records a session for you. Not a generic track. Yours.
+        Tell Mesmer what's keeping you stuck. It writes the script, records it
+        in the voice you pick, and it's in your library a few minutes later.
       </p>
 
       <!-- Conversion CTA: Fades in shortly after page load -->
