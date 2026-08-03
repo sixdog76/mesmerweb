@@ -3,48 +3,51 @@
  * Mesmer Landing Page
  *
  * User Flow:
- * 1. Arrive → see calm hero with rain video + audio player
- * 2. Press play → listen to audio experience
- * 3. Conversion CTA fades in after 4 seconds
- * 4. Click CTA → route to appropriate app store
+ * 1. Arrive → see calm hero with rain video
+ * 2. Read what Mesmer is: a hypnosis session written and recorded for your
+ *    specific problem, not a generic track
+ * 3. Conversion CTA fades in shortly after load
+ * 4. Tap CTA → route to appropriate app store
  *
- * Goal: User feels calmer first, then invited to continue — never pushed.
+ * Goal: User understands the offer immediately, then is invited to the app —
+ * never pushed.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoBackground from '../components/VideoBackground.astro';
-import AudioPlayer from '../components/AudioPlayer.astro';
 import ConversionCTA from '../components/ConversionCTA.astro';
 ---
 
-<BaseLayout title="Mesmer — Hypnosis for Calm, Sleep & Focus">
+<BaseLayout title="Mesmer — Custom Hypnosis Sessions, Made For You">
   <VideoBackground />
 
-  <!-- Single-page experience: Hero + Audio in one viewport -->
+  <!-- Single-page experience: Hero + CTA in one viewport -->
   <main class="min-h-screen flex flex-col items-center justify-center px-6 py-12">
     <div class="max-w-2xl mx-auto text-center">
       <!-- Headline -->
       <h1 class="text-hero font-light text-cream-100 opacity-0 animate-fade-in">
-        Find your stillness
+        Hypnosis built for your problem, not everyone's.
       </h1>
 
       <!-- Subheadline -->
       <p class="mt-4 md:mt-6 text-sub text-cream-200 font-light opacity-0 animate-fade-in-delayed">
-        A moment of calm, whenever you need it
+        Tell Mesmer what's keeping you up or winding you up, and it writes and
+        records a session for you. Not a generic track. Yours.
       </p>
 
-      <!-- Audio Player Section -->
-      <div id="audio-section" class="mt-12 md:mt-16 opacity-0 animate-fade-in-slow">
-        <p class="text-sm text-cream-300 mb-6" id="audio-intro">
-          Press play when you're ready
-        </p>
-
-        <AudioPlayer />
-
-        <!-- Conversion CTA: Fades in 4 seconds after page load -->
-        <div class="mt-10">
-          <ConversionCTA />
-        </div>
+      <!-- Conversion CTA: Fades in shortly after page load -->
+      <div class="mt-12 md:mt-16">
+        <ConversionCTA />
       </div>
+
+      <!-- Secondary, understated link to the book -->
+      <p class="mt-8 opacity-0 animate-fade-in-slow">
+        <a
+          href="/book"
+          class="text-sm text-cream-300/70 hover:text-cream-100 transition-colors duration-300"
+        >
+          I also wrote a book →
+        </a>
+      </p>
     </div>
   </main>
 
@@ -52,6 +55,8 @@ import ConversionCTA from '../components/ConversionCTA.astro';
   <footer class="fixed bottom-0 inset-x-0 py-6 text-center">
     <div class="flex items-center justify-center gap-6 text-xs text-cream-300/60">
       <a href="/explore" class="hover:text-cream-100 transition-colors duration-300">Explore</a>
+      <span class="text-cream-300/30">·</span>
+      <a href="/book" class="hover:text-cream-100 transition-colors duration-300">Book</a>
       <span class="text-cream-300/30">·</span>
       <a href="/Terms" class="hover:text-cream-100 transition-colors duration-300">Terms</a>
       <span class="text-cream-300/30">·</span>
@@ -61,4 +66,3 @@ import ConversionCTA from '../components/ConversionCTA.astro';
     </div>
   </footer>
 </BaseLayout>
-

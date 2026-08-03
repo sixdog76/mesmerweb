@@ -4,7 +4,7 @@
  *
  * Behavior:
  * - Hidden by default
- * - Fades in 4 seconds after page load
+ * - Fades in shortly after page load
  * - Routes to app store based on platform detection
  * - Desktop/unknown → /download page
  *
@@ -19,7 +19,7 @@
 >
   <!-- Invitation text - soft, not pushy -->
   <p class="text-cream-200 text-center mb-6 text-base md:text-lg font-light">
-    If that felt helpful, you can continue in the app.
+    Get it on your phone.
   </p>
 
   <!-- Conversion button - full width on mobile -->
@@ -93,8 +93,8 @@
     }
   }
 
-  // Reveal CTA 4 seconds after page load
-  setTimeout(revealCta, 4000);
+  // Reveal CTA shortly after page load
+  setTimeout(revealCta, 800);
 
   // Handle store button click with platform detection
   storeBtn?.addEventListener('click', () => {

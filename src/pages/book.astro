@@ -1,0 +1,163 @@
+---
+/**
+ * Book Landing Page (/book)
+ *
+ * Single-purpose page for the self-hypnosis book "Nobody Gets Knocked Out".
+ * One CTA: buy on Gumroad. No rain video here — plain, readable page on the
+ * dark background. Matches the existing dark/cream theme (see index.astro).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Nobody Gets Knocked Out — A Self-Hypnosis Course in a Book"
+  description="A hands-on self-hypnosis course in twelve short chapters, for anxiety, sleep, and confidence. No mysticism, no guru — just a skill your brain already knows how to use."
+  ogImage="https://mesmer.life/Nobody_Gets_Knocked_Out_Cover.png"
+>
+  <main class="min-h-screen px-6 py-18 md:py-22">
+    <div class="max-w-2xl mx-auto">
+      <!-- Cover -->
+      <img
+        src="/Nobody_Gets_Knocked_Out_Cover.png"
+        alt="Cover of the book Nobody Gets Knocked Out"
+        class="w-full max-w-xs mx-auto rounded-lg shadow-2xl shadow-black/50"
+        width="800"
+        height="1200"
+        loading="eager"
+      />
+
+      <!-- Title + subtitle -->
+      <h1 class="mt-12 text-3xl md:text-4xl font-light text-cream-100 text-center leading-tight">
+        Nobody Gets Knocked Out
+      </h1>
+      <p class="mt-4 text-sub text-cream-200 font-light text-center">
+        Self-hypnosis without the pocket watch, the cape, or the nonsense.
+      </p>
+
+      <!-- Body copy -->
+      <div class="mt-12 text-body text-cream-300 font-light space-y-5">
+        <p>
+          You've tried the breathing apps. The meditation that made you feel like
+          you were failing at sitting still. The advice to "just relax," which
+          has never once relaxed anyone.
+        </p>
+        <p class="text-cream-200">This is the thing that actually worked.</p>
+        <p>
+          I'm Greg. I spent years white-knuckling anxiety and terrible sleep,
+          through the doctor visits, the medications, and every free trick the
+          internet could throw at me. Nothing stuck. Then I stumbled into
+          self-hypnosis, the real kind, not the cape-and-pocket-watch nonsense,
+          and for the first time something moved. I got certified to understand
+          why it worked, and this book is me handing it to the next person
+          standing where I was.
+        </p>
+        <p>
+          It's a hands-on course, not a theory book. Twelve short chapters that
+          build on each other, teaching you to drop into a calm, focused state on
+          purpose and use it for the stuff that actually makes life harder than
+          it needs to be: the anxiety, the 2am brain, the shaky confidence, the
+          sleep that won't come.
+        </p>
+      </div>
+
+      <!-- What's inside -->
+      <div class="mt-12">
+        <h2 class="text-xl font-light text-cream-100">What's inside</h2>
+        <ul class="mt-5 space-y-3 text-body text-cream-300 font-light">
+          <li class="flex gap-3">
+            <span class="text-accent-light select-none" aria-hidden="true">—</span>
+            <span>
+              How to get into a light trance your first time (it's easier and far
+              less dramatic than you think)
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-accent-light select-none" aria-hidden="true">—</span>
+            <span>The "control room" for turning your anxiety down like a dial</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-accent-light select-none" aria-hidden="true">—</span>
+            <span>
+              Why the affirmations you mutter at the mirror fail, and how to
+              write ones that don't
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-accent-light select-none" aria-hidden="true">—</span>
+            <span>Visualization that rehearses the calm, capable version of you</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-accent-light select-none" aria-hidden="true">—</span>
+            <span>
+              A first, careful conversation with the parts of yourself you've
+              been at war with
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-accent-light select-none" aria-hidden="true">—</span>
+            <span>
+              How to make any of it actually stick in the other twenty-three
+              hours of your day
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Closing copy -->
+      <div class="mt-12 text-body text-cream-300 font-light space-y-5">
+        <p>
+          No mysticism. No guru. No promise of a miracle. Just an ordinary,
+          powerful skill your brain already knows how to use, explained by
+          someone who needed it badly and found it worked.
+        </p>
+        <p>
+          Nobody gets knocked out. You don't lose control, you don't get stuck,
+          and the lights stay on the whole time. You're just learning to turn
+          them down.
+        </p>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-12 text-center">
+        <a
+          id="book-cta"
+          href="https://sixhound.gumroad.com/l/nobody-gets-knocked-out"
+          target="_blank"
+          rel="noopener"
+          class="inline-block w-full md:w-auto px-8 py-4 bg-accent hover:bg-accent-light text-cream-100 font-medium rounded-lg transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-dark-900"
+        >
+          Get the book
+        </a>
+        <p class="mt-5 text-sm text-cream-300/70">
+          Delivered as a clean PDF you can read on any device.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 text-center">
+    <div class="flex items-center justify-center gap-6 text-xs text-cream-300/60">
+      <a href="/" class="hover:text-cream-100 transition-colors duration-300">Home</a>
+      <span class="text-cream-300/30">·</span>
+      <a href="/explore" class="hover:text-cream-100 transition-colors duration-300">Explore</a>
+      <span class="text-cream-300/30">·</span>
+      <a href="/Terms" class="hover:text-cream-100 transition-colors duration-300">Terms</a>
+      <span class="text-cream-300/30">·</span>
+      <a href="/Privacy" class="hover:text-cream-100 transition-colors duration-300">Privacy</a>
+      <span class="text-cream-300/30">·</span>
+      <span>© 2025 Mesmer LLC</span>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script>
+  const bookCta = document.getElementById('book-cta');
+
+  // GA4 book-tap event. transport_type: 'beacon' -> navigator.sendBeacon, so
+  // the hit survives the tab switch. Guarded so a missing/blocked GA never
+  // throws and breaks the link.
+  bookCta?.addEventListener('click', () => {
+    (window as any).gtag?.('event', 'book_tap', { transport_type: 'beacon' });
+  });
+</script>
