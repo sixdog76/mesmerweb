@@ -5,6 +5,8 @@ node_modules/
 dist/
 
 # Environment
+.dev.vars
+.dev.vars.*
 .env
 .env.*
 !.env.example
@@ -26,3 +28,6 @@ npm-debug.log*
 
 # Large media files (hosted externally)
 public/audio.mp3
+
+# Local Cloudflare Pages preview state
+.wrangler/
