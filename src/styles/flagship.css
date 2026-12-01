@@ -165,3 +165,6 @@
 .founder .book-object::after {content:'';position:absolute;inset:0 auto 0 2%;width:7%;pointer-events:none;background:linear-gradient(90deg,#0d071083,#f4e4c42b,transparent);border-radius:2px}
 @media(max-width:700px){.studio-options .pills {grid-template-columns:1fr}.studio-options .pills button {min-height:48px}.guides button {min-height:76px;padding:12px}.guides small {top:6px;right:5px}.breath-face {width:190px}.studio .transport {padding:12px}.chapters h3 {font-size:2.25rem}}
 @media(prefers-reduced-motion:reduce){.pinned-stage img {transition:none;transform:none}}
+html:not([data-hero=orb]) .orb-version,html[data-hero=orb] .phone-version {display:none}
+@media(max-width:999px){html[data-hero=orb] .orb-version {order:-1}.phone-version {margin-top:20px;margin-bottom:0}}
+@media(min-width:768px) and (max-width:999px){html[data-hero=phone] .hero {display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:100px 4% 65px}.phone-version {grid-column:2;grid-row:1}}

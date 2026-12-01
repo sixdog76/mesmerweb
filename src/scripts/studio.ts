@@ -11,6 +11,12 @@ const status = document.querySelector<HTMLElement>('#studio-status')!;
 const quote = document.querySelector<HTMLElement>('#example-quote')!;
 const wave = document.querySelector<HTMLCanvasElement>('#wave')!;
 const orb = document.querySelector<HTMLElement>('.orb-stage')!;
+const handset = document.querySelector<HTMLElement>('.handset')!;
+const handsetPlay = document.querySelector<HTMLButtonElement>('#handset-play')!;
+const handsetClock = document.querySelector<HTMLElement>('#handset-clock')!;
+const handsetWave = document.querySelector<HTMLCanvasElement>('#handset-wave')!;
+const handsetCtx = handsetWave.getContext('2d');
+let resumeFraction = 0;
 const ctx = wave.getContext('2d');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let scenario = scenarios[0];
@@ -32,6 +38,8 @@ function stamp(seconds: number) {
 }
 function syncTime() {
   const duration = Number.isFinite(audio.duration) ? audio.duration : selected.seconds;
+  handsetClock.textContent = stamp(audio.currentTime) + ' / ' + stamp(duration);
+  handset.style.setProperty('--progress',String(audio.currentTime / duration));
   seek.max = String(duration);
   seek.value = String(audio.currentTime);
   seek.setAttribute('aria-valuetext', stamp(audio.currentTime) + ' of ' + stamp(duration));
@@ -43,6 +51,9 @@ function pressed(selector: string, key: string) {
 }
 function syncButtons() {
   const active = !audio.paused && !audio.ended;
+  handset.toggleAttribute('data-playing',active);
+  handsetPlay.setAttribute('aria-label',active ? 'Pause preview' : 'Play preview');
+  handsetPlay.firstElementChild!.textContent = active ? 'Ⅱ' : '▶';
   taste.setAttribute('aria-pressed',String(shortTaste && wantsPlay));
   taste.lastElementChild!.textContent = shortTaste && wantsPlay ? 'Stop 15s taste' : 'Instant 15s taste';
   taste.firstElementChild!.textContent = shortTaste && wantsPlay ? 'Ⅱ' : '▶';
@@ -71,7 +82,8 @@ async function play() {
     syncButtons();
   }
 }
-function choose(continuePlaying: boolean) {
+function choose(continuePlaying: boolean, position = 0) {
+  resumeFraction = position;
   revision++;
   const choice: Choice = isExample ? example : scenario;
   const collection: Choice[] = isExample ? manifest.examples : scenarios;
@@ -98,9 +110,12 @@ function choose(continuePlaying: boolean) {
   selected = found.recording;
   pressed('[data-scenario]',scenario.id);
   pressed('[data-guide]',guide);
+  pressed('[data-handset-guide]',guide);
   pressed('[data-example]',example.id);
   quote.textContent = '“' + example.quote + '”';
   document.getElementById('track-title')!.textContent = found.choice.title + ' · ' + guide;
+  document.getElementById('handset-title')!.textContent = found.choice.title;
+  handset.querySelector('.mini-label')!.textContent = isExample ? 'Personalized example' : 'Instant 2-minute preview';
   audio.src = selected.url;
   syncTime();
   syncButtons();
@@ -110,6 +125,19 @@ function togglePlayback() {
   if (audio.paused && !wantsPlay) void play();
   else { wantsPlay = false; audio.pause(); }
 }
+handsetPlay.onclick = () => { shortTaste = false; togglePlayback(); };
+document.querySelectorAll<HTMLButtonElement>('[data-handset-guide]').forEach(button => {
+  button.onclick = () => {
+    if(guide === button.dataset.handsetGuide) return;
+    const duration = Number.isFinite(audio.duration) ? audio.duration : selected.seconds;
+    const position = audio.ended ? 0 : resumeFraction || audio.currentTime / duration;
+    guide = button.dataset.handsetGuide!;
+    shortTaste = false;
+    choose(wantsPlay,position);
+    // A paused selection still needs metadata before restoring its position.
+    if(position > 0 && !wantsPlay) audio.load();
+  };
+});
 taste.onclick = () => {
   if (shortTaste && wantsPlay) {
     shortTaste = false; wantsPlay = false; audio.pause(); syncButtons();
@@ -147,7 +175,14 @@ audio.addEventListener('error', () => {
   choose(wantsPlay);
 });
 audio.addEventListener('ended', () => { wantsPlay = false; syncButtons(); });
-audio.addEventListener('loadedmetadata',syncTime);
+audio.addEventListener('loadedmetadata', () => {
+  if (resumeFraction > 0) {
+    const duration = Number.isFinite(audio.duration) ? audio.duration : selected.seconds;
+    audio.currentTime = resumeFraction * duration;
+  }
+  resumeFraction = 0;
+  syncTime();
+});
 audio.addEventListener('timeupdate', () => {
   if (shortTaste && audio.currentTime >= 15) {
     shortTaste = false; wantsPlay = false; audio.pause(); syncButtons();
@@ -164,11 +199,12 @@ seek.disabled = true;
 
 let waveVisible = false;
 let orbVisible = false;
+let phoneVisible = false;
 let frame = 0;
 function draw() {
   frame = 0;
   const active = analyser && !audio.paused && !document.hidden && !reduced.matches;
-  if (active && (waveVisible || orbVisible)) analyser!.getByteFrequencyData(frequencies);
+  if (active && (waveVisible || orbVisible || phoneVisible)) analyser!.getByteFrequencyData(frequencies);
   else frequencies.fill(0);
   if (ctx && waveVisible) {
     ctx.clearRect(0,0,wave.width,wave.height);
@@ -182,9 +218,20 @@ function draw() {
       ctx.fillRect(i*10,(44-height)/2,5,height);
     }
   }
+  if (phoneVisible && handsetCtx) {
+    handset.style.setProperty('--energy',String(frequencies[4]/255));
+    const {width,height}=handsetWave;
+    handsetCtx.clearRect(0,0,width,height);
+    handsetCtx.fillStyle = active ? '#e8c888' : '#ac99b7';
+    for(let bar=0;bar<60;bar++){
+      const idle=3+Math.abs(Math.sin(bar*1.7)*Math.cos(bar*.16))*12;
+      const amplitude=active ? 3+frequencies[bar]/255*(height-4) : idle;
+      handsetCtx.fillRect(bar*6,(height-amplitude)/2,3,amplitude);
+    }
+  }
   orb.style.setProperty('--voice-energy', String(orbVisible ? frequencies[4]/255 : 0));
   orb.style.setProperty('--voice-scale', String(1 + (orbVisible ? frequencies[4]/255*.10 : 0)));
-  if (active && (waveVisible || orbVisible)) frame = requestAnimationFrame(draw);
+  if (active && (waveVisible || orbVisible || phoneVisible)) frame = requestAnimationFrame(draw);
 }
 function refresh() { cancelAnimationFrame(frame); draw(); }
 new IntersectionObserver(entries => {
@@ -195,6 +242,7 @@ new IntersectionObserver(entries => {
   refresh();
 }).observe(wave);
 new IntersectionObserver(([entry]) => { orbVisible = entry.isIntersecting; refresh(); }).observe(orb);
+new IntersectionObserver(([entry]) => {phoneVisible = entry.isIntersecting; refresh();}).observe(handset);
 for (const event of ['play','playing','pause','ended']) audio.addEventListener(event, () => {syncButtons(); refresh();});
 document.addEventListener('visibilitychange',refresh);
 reduced.addEventListener('change',refresh);

@@ -1,0 +1,78 @@
+---
+const voices = [['Ollie','UK'],['Serena','US'],['Ada','UK'],['Andrew','US']];
+---
+<section class="handset-stage" aria-label="Interactive Mesmer preview player">
+  <div class="handset">
+    <i class="side mute" aria-hidden="true"></i><i class="side up" aria-hidden="true"></i><i class="side down" aria-hidden="true"></i><i class="side power" aria-hidden="true"></i>
+    <div class="screen">
+      <div class="status-line" aria-hidden="true"><b>2:14</b><span class="island"><i></i><i></i><i></i></span><span class="radios"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></span></div>
+      <div class="dial" aria-hidden="true"><div class="orbit-map">
+        <i class="ticks"></i><i class="arc orbit-one"></i><i class="arc orbit-two"></i><i class="arc orbit-three"></i><i class="arc orbit-four"></i><i class="dial-core"></i>
+      </div></div>
+      <p class="mini-label">Instant 2-minute preview</p>
+      <p id="handset-title">My mind is racing at 2 AM</p>
+      <div class="voice-strip" role="group" aria-label="Player guide voice">{voices.map(([name,region])=><button data-handset-guide={name} aria-pressed={name==='Serena'}>{name}<small>{region}</small></button>)}</div>
+      <div class="mini-transport">
+        <button id="handset-play" aria-label="Play preview"><span aria-hidden="true">▶</span></button>
+        <div class="mini-track"><canvas width="360" height="48" id="handset-wave" aria-hidden="true"></canvas><div class="mini-progress" aria-hidden="true"><i></i></div><span id="handset-clock">0:00 / 2:07</span></div>
+      </div>
+      <a class="mini-app" href="/download/" data-download>Full custom sessions in the app →</a>
+      <i class="home-indicator" aria-hidden="true"></i>
+    </div>
+  </div>
+</section>
+<script>
+  const stage = document.querySelector<HTMLElement>('.handset-stage')!;
+  const fine = matchMedia('(min-width:768px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+  function rest(){stage.style.removeProperty('--yaw');stage.style.removeProperty('--pitch');stage.style.removeProperty('--sheen');}
+  stage.addEventListener('pointermove', event=>{
+    if(!fine.matches || event.pointerType !== 'mouse')return;
+    const rect=stage.getBoundingClientRect();
+    const x=Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1));
+    const y=Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1));
+    stage.style.setProperty('--yaw',x*4+'deg');
+    stage.style.setProperty('--pitch',-y*4+'deg');
+    stage.style.setProperty('--sheen',x*6+'%');
+  });
+  stage.addEventListener('pointerleave',rest);
+  fine.addEventListener('change',rest);
+</script>
+<style>
+  .handset-stage {position:relative;display:grid;place-items:center;width:100%;padding:16px 0 24px;perspective:1150px;isolation:isolate}
+  .handset-stage::before {content:'';position:absolute;inset:-5% -7%;z-index:-1;mask-image:radial-gradient(ellipse closest-side,#000 48%,transparent 100%);background:radial-gradient(ellipse at 32% 47%,#7153994d,transparent 53%),radial-gradient(ellipse at 75% 74%,#a57c453b,transparent 48%)}
+  .handset {position:relative;width:min(328px,90%);padding:8px;border-radius:48px;border:1px solid #95918a;background:linear-gradient(110deg,#c4b79b 0%,#333538 2%,#151519 7%,#121218 37%,#3f3937 92%,#96948b 97%,#29282c);box-shadow:inset 1px 1px 1px #d6e3df,inset -2px -2px 2px #151419,4px 0 0 #444148,7px 1px 0 #19191d,17px 24px 30px #0006,14px 50px 55px #0007;transform:rotateY(calc(-10deg + var(--yaw,0deg))) rotateX(calc(4deg + var(--pitch,0deg)));transition:transform .55s cubic-bezier(.2,.72,.2,1)}
+  .side {position:absolute;left:-4px;width:3px;border:1px solid #565157;border-radius:3px;background:#24252a}.mute{top:17%;height:18px}.up,.down{height:38px;top:24%}.down{top:32%}.power{left:auto;right:-8px;top:28%;height:56px}
+  .screen {isolation:isolate;position:relative;display:flex;align-items:center;flex-direction:column;padding:12px 16px 13px;border:3px solid #09090c;border-radius:39px;background:radial-gradient(ellipse at 48% 32%,#30253e,#171420 48%,#101017 76%);box-shadow:inset 0 0 0 1px #d1b68024;color:#faf6ef;overflow:hidden;text-align:center}
+  .screen::after {content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(125deg,transparent 7%,#f7e7bf08 23%,transparent 39%);background-size:120% 100%;background-position:calc(50% + var(--sheen,0%)) center}
+  .status-line {display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;padding:0 7px;height:26px;font:600 13px/1 Inter,sans-serif}
+  .island {position:absolute;left:50%;top:0;transform:translateX(-50%);width:80px;height:24px;border-radius:15px;background:#050508;box-shadow:inset 0 1px 2px #000,0 1px 0 #ffffff0c;display:flex;align-items:center;justify-content:flex-end;gap:2px;padding-right:11px}
+  .island i {width:2px;height:10px;border-radius:2px;background:#e2c178;opacity:0}.handset[data-playing] .island i {opacity:1}
+  .radios {display:flex;align-items:center;gap:5px}.signal {width:14px;height:9px;background:linear-gradient(to right,currentColor 18%,transparent 18% 27%,currentColor 27% 45%,transparent 45% 55%,currentColor 55% 73%,transparent 73% 82%,currentColor 82%);clip-path:polygon(0 78%,27% 78%,27% 50%,55% 50%,55% 25%,82% 25%,82% 0,100% 0,100% 100%,0 100%)}
+  .wifi {width:12px;height:10px;background:repeating-radial-gradient(circle at 50% 100%,currentColor 0 1.7px,transparent 2px 3.7px);clip-path:polygon(0 24%,20% 5%,50% 0,80% 5%,100% 24%,50% 100%)}
+  .battery {width:16px;height:8px;border-radius:2px;border:1px solid #b7b1bf;background:#eee8df;box-shadow:inset 0 0 0 1px #25222b}
+  .dial {width:188px;aspect-ratio:1;position:relative;margin:27px auto 17px;display:grid;place-items:center}
+  .dial::before {content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#eca85a26,#a590ca19 45%,transparent 72%);opacity:calc(.45 + var(--energy,0)*.55)}
+  .orbit-map {position:relative;width:100%;height:100%;transform:scale(calc(1 + var(--energy,0)*.055))}
+  .orbit-map i {position:absolute;border-radius:50%}.ticks {inset:0;background:repeating-conic-gradient(from 2deg,#dbcba489 0deg .55deg,transparent .8deg 6deg);mask:radial-gradient(closest-side,transparent 94%,#000 95%)}
+  .arc {border:1px solid #dfbf80;border-right-color:transparent;border-bottom-color:#dfbf8033;transform:rotate(var(--angle));animation:orbit-turn var(--period) linear infinite;animation-play-state:paused}
+  .arc::before {content:'';position:absolute;top:13%;right:13%;width:4px;height:4px;background:#f1d294;border-radius:50%;box-shadow:0 0 7px #efc376aa}
+  .orbit-one{inset:7%;--angle:27deg;--period:56s}.orbit-two{inset:15%;--angle:215deg;--period:47s;border-color:#bfa5de transparent #ad92c94d #ad92c9;animation-direction:reverse}
+  .orbit-three{inset:24%;--angle:125deg;--period:37s}.orbit-four{inset:33%;--angle:285deg;--period:66s;border-color:#ad92c9 #ad92c94d transparent;animation-direction:reverse}
+  .dial-core {inset:46%;background:#f5ce85;box-shadow:0 0 12px #d4af6399,0 0 29px #d4af6355;animation:core-breath 6s ease-in-out infinite;animation-play-state:paused}
+  :global(.moving) .arc,:global(.moving) .dial-core {animation-play-state:running}
+  @keyframes orbit-turn {to{transform:rotate(calc(var(--angle) + 360deg))}}@keyframes core-breath {50%{opacity:.64;transform:scale(.82)}}
+  .mini-label {font:600 .65rem Inter,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#ead098}
+  #handset-title {font:400 2.35rem/.98 var(--display);letter-spacing:-.035em;text-wrap:balance;margin:9px 0 20px}
+  .voice-strip {display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border:1px solid #8b769250;border-radius:17px;background:#171420;width:100%}
+  .voice-strip button {border:1px solid transparent;border-radius:13px;min-height:44px;font:500 .83rem/1.2 Inter,sans-serif;color:#eee8f2}.voice-strip small {display:block;font-size:.62rem;letter-spacing:.08em;color:#beb5c7;margin-top:2px}
+  .voice-strip button[aria-pressed=true] {background:#332a34;color:#f4d79a;border-color:#ac905f}
+  .mini-transport {display:flex;width:100%;gap:16px;align-items:center;margin:19px 0 12px;padding-inline:4px}
+  #handset-play {width:50px;height:50px;flex:none;border-radius:50%;background:linear-gradient(145deg,#f2dca9,#cca25b);box-shadow:0 0 16px #e4bd6a27;color:#241c19;font-size:1.1rem}
+  .mini-track {flex:1;min-width:0;text-align:left}.mini-track canvas {width:100%;height:23px}.mini-progress {height:2px;background:#71657866;margin:4px 0}.mini-progress i {display:block;height:100%;background:var(--gold);transform:scaleX(var(--progress,0));transform-origin:left}
+  #handset-clock {font:500 .73rem Inter,sans-serif;color:#c7bfd1;font-variant-numeric:tabular-nums}
+  .mini-app {display:grid;place-items:center;border:1px solid #be9d6b44;border-radius:24px;font-size:.78rem;color:#edd29e;min-height:44px;padding:4px 12px}
+  .home-indicator {width:80px;height:4px;border-radius:3px;background:#ddd8df99;margin-top:16px}
+  @media(prefers-reduced-motion:no-preference){:global(.moving) .handset[data-playing] .island i {animation:equalize .65s ease-in-out infinite alternate}.handset[data-playing] .island i:nth-child(2){animation-delay:-.4s}.handset[data-playing] .island i:nth-child(3){animation-delay:-.2s}@keyframes equalize{from{transform:scaleY(.35)}to{transform:scaleY(1)}}}
+  @media(max-width:767px){.handset-stage {padding-top:32px}.handset {transform:none;width:min(320px,94%)}}
+  @media(prefers-reduced-motion:reduce){.handset {transform:none;transition:none}.arc,.dial-core{animation:none}}
+</style>

@@ -5,6 +5,7 @@ import PhoneShowcase from '../components/PhoneShowcase.astro';
 import Breathwork from '../components/Breathwork.astro';
 import AmbientField from '../components/AmbientField.astro';
 import FounderBook from '../components/FounderBook.astro';
+import HeroHandset from '../components/HeroHandset.astro';
 import MesmerOrb from '../components/MesmerOrb.astro';
 import { MESMER_WORDMARK_PATH, MESMER_WORDMARK_VIEWBOX } from '../components/mesmer-wordmark-path';
 import '../styles/flagship.css';
@@ -15,6 +16,9 @@ const navigation = [['Preview', '#preview'], ['How It Works', '#how-it-works'], 
 ---
 <BaseLayout title="Mesmer — Custom Hypnosis & Sleep" description="Hear an instant guided preview, then unlock a full-length hypnosis session created around your own words.">
   <div class="mesmer flagship"><AmbientField />
+    <script is:inline>
+      document.documentElement.dataset.hero = new URLSearchParams(location.search).get('hero') === 'orb' ? 'orb' : 'phone';
+    </script>
     <header class="mast">
       <a href="/" class="lockup" aria-label="Mesmer home"><img src="/mesmer-mark.webp" width="36" height="36" alt="" /><svg viewBox={MESMER_WORDMARK_VIEWBOX} width="84" aria-hidden="true"><path d={MESMER_WORDMARK_PATH} fill="currentColor" fill-rule="evenodd"/></svg></a>
       <nav aria-label="Main navigation">{navigation.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
@@ -25,8 +29,6 @@ const navigation = [['Preview', '#preview'], ['How It Works', '#how-it-works'], 
       <section class="hero" aria-labelledby="hero-title">
         <video id="rain" poster="/rain-poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
         <div class="shade"></div>
-        <div class="hero-instrument"><MesmerOrb />
-        <button id="taste" class="taste" aria-pressed="false"><span aria-hidden="true">▶</span> <span>Instant 15s taste</span></button></div>
         <div class="hero-copy">
           <p class="eyebrow"><i></i> Custom hypnosis &amp; sleep <i></i></p>
           <h1 id="hero-title">Your issue isn’t generic.<em>Your hypnosis shouldn’t be either.</em></h1>
@@ -35,6 +37,9 @@ const navigation = [['Preview', '#preview'], ['How It Works', '#how-it-works'], 
           <div class="badges">{stores.map(s => <a href={s.url} data-store={s.name}><img src={s.image} alt={s.label} /></a>)}</div>
           <a class="scan" href="/download" data-download>Or scan to open on your phone</a>
         </div>
+        <div class="hero-instrument orb-version"><MesmerOrb />
+        <button id="taste" class="taste" aria-pressed="false"><span aria-hidden="true">▶</span> <span>Instant 15s taste</span></button></div>
+        <div class="hero-instrument phone-version"><HeroHandset /></div>
       </section>
       <PreviewStudio stores={stores} />
       <section class="explanation" id="how-it-works"><p class="eyebrow">How it works</p><h2>A real hypnosis session,<em>created around you.</em></h2><p>Tell Mesmer what’s on your mind and choose a guide. Your full session is written in your own words. Sit back, close your eyes, and listen.</p></section>
