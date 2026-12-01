@@ -1,0 +1,52 @@
+---
+import { stores } from '../data/stores';
+---
+<section id="pricing" class="plans" aria-labelledby="plans-title">
+  <p class="eyebrow">Plans & pricing</p><h2 id="plans-title">Choose how you listen.</h2>
+  <p class="plan-intro">Start with a free 2-minute guided preview when you open Mesmer.</p>
+  <div class="plan-grid">
+    <article><h3>Premium Annual</h3><p class="price">$149.99<small> / year</small></p><p>Three custom sessions each month and access to the full library of 100+ sessions.</p><p class="plan-note">An entire year of custom hypnosis for less than one in-person session.</p></article>
+    <article><h3>Premium Monthly</h3><p class="price">$24.99<small> / month</small></p><p>Three custom sessions each month and access to the same full library, billed monthly.</p></article>
+    <article><h3>Single Custom Session</h3><p class="price"><span id="single-price">$14.99</span><small> one-time</small></p><p>One session in your own words. No subscription required.</p>
+      <label for="session-length">Session length</label><select id="session-length"><option value="$14.99">15 minutes · $14.99</option><option value="$24.99">25 minutes · $24.99</option><option value="$39.99">40 minutes · $39.99</option></select>
+    </article>
+  </div>
+  <p class="price-region">US pricing. Your store shows the price in your region.</p>
+</section>
+<slot />
+<section id="get-mesmer" class="install-stage" aria-labelledby="install-title">
+  <div><p class="eyebrow">Get Mesmer</p><h2 id="install-title">Tonight can<em>sound different.</em></h2>
+  <div class="badges">{stores.map(s=><a href={s.url} data-store={s.name}><img src={s.image} alt={s.label} /></a>)}</div></div>
+  <figure class="qr-card"><img src="/download-qr.svg" alt="Scan to open the Mesmer download page" width="160" height="160" loading="lazy"/><figcaption>Point your phone camera to open Mesmer.</figcaption></figure>
+</section>
+<nav class="mobile-install" aria-label="Quick access" hidden><a href="#preview">Try a preview</a><a class="gold" href="/download/" data-download>Get the app</a></nav>
+<script>
+  const length = document.querySelector<HTMLSelectElement>('#session-length')!;
+  const updatePrice = () => {document.querySelector('#single-price')!.textContent = length.value;};
+  length.addEventListener('change',updatePrice);
+  updatePrice();
+  const bar = document.querySelector<HTMLElement>('.mobile-install')!;
+  new IntersectionObserver(([hero]) => {bar.hidden = hero.boundingClientRect.bottom > 0;},{threshold:0}).observe(document.querySelector('.hero')!);
+</script>
+<style>
+  .plans,.install-stage {width:min(1040px,92%);margin:0 auto;scroll-margin-top:20px}
+  .plans {border-top:1px solid var(--hair);padding-block:clamp(40px,7vw,84px)}
+  .plan-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 12px}
+  .plan-grid article {border:1px solid var(--hair);border-radius:22px;background:var(--panel)}
+  .plan-grid article {padding:clamp(18px,2.4vw,30px)} .plan-grid article:first-child {background:linear-gradient(145deg,#262031,var(--panel))}
+  .plan-grid h3 {font-size:1.06rem;font-weight:500}.plan-grid .price {font:400 clamp(2.3rem,3.4vw,3.3rem)/1.2 var(--display);color:var(--gold);margin:18px 0}
+  .price small,.plan-grid label,.price-region {font:400 .86rem/1.55 Inter,sans-serif;color:#c7c0d2}
+  .plan-grid article>p:not(.price),.plan-intro {color:#c7c0d2;line-height:1.65}.plan-note {font-style:italic;margin-top:16px}
+  .plan-grid label {display:block;margin:16px 0 4px}.plan-grid select {background:#171422;color:var(--ivory);border:1px solid #77694e;border-radius:8px;padding:8px}
+  .install-stage {display:flex;align-items:center;justify-content:space-around;gap:30px;padding:clamp(24px,5vw,58px);margin-bottom:50px}.install-stage .badges {justify-content:flex-start}
+  .qr-card {display:grid;justify-items:center;gap:10px;max-width:200px;text-align:center;color:#cec8d6}.qr-card img {border-radius:8px}
+  .mobile-install {display:none}
+  @media(max-width:700px){.plan-grid {grid-template-columns:1fr}.install-stage {justify-content:flex-start}.qr-card {display:none}
+    .mobile-install:not([hidden]) {display:flex;position:fixed;z-index:4;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);align-items:center;justify-content:space-between;gap:8px;width:min(92%,390px);border:1px solid var(--hair);border-radius:40px;background:rgb(26 23 45 / .95);backdrop-filter:blur(18px);padding:5px 6px}
+    .mobile-install a {padding:11px 20px;font-size:.92rem}.plans~:global(*) {scroll-margin-bottom:80px}
+    :global(.mesmer:has(.mobile-install) footer) {padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+    :global(html:has(.mobile-install)){scroll-padding-bottom:80px}
+  }
+  .install-stage {width:100%;max-width:none;padding:clamp(40px,7vw,110px) max(5%,calc((100% - 1040px)/2));margin-bottom:0}
+  .install-stage h2 {font-size:clamp(3.3rem,5.6vw,6rem);line-height:.96}.qr-card {border:1px solid var(--hair);border-radius:18px;background:#100f1b;padding:20px}.qr-card img {max-width:none}
+</style>

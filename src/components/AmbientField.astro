@@ -1,0 +1,83 @@
+<canvas class="ambient-field" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.ambient-field')!;
+  const gl = canvas.getContext('webgl',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'});
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // One full-screen triangle. Only the soft lighting field uses a smaller render
+  // target; the rain, text, player and product images retain native resolution.
+  function setup(gl:WebGLRenderingContext) {
+    const vert = 'attribute vec2 point; void main(){ gl_Position=vec4(point,0.,1.); }';
+    const frag = `
+      precision mediump float;
+      uniform vec2 size;
+      uniform vec3 tint;
+      uniform float night,time;
+      float glow(vec2 p,vec2 center,vec2 stretch){
+        vec2 d=(p-center)*stretch;
+        return exp(-dot(d,d)*3.);
+      }
+      void main(){
+        vec2 p=gl_FragCoord.xy/size;
+        vec3 col=vec3(.033,.033,.061);
+        col+=tint*glow(p,vec2(.15,.73),vec2(1.8,1.2));
+        col+=tint.brg*.5*glow(p,vec2(.94,.27),vec2(1.6,1.8));
+        vec2 grid=p*vec2(22.,14.);
+        vec2 cell=floor(grid);
+        float seed=fract(sin(dot(cell,vec2(19.1,73.7)))*437.9);
+        vec2 drift=.18*vec2(sin(time+seed*16.),cos(time*.7+seed*11.));
+        float dust=1.-smoothstep(0.,.04,length(fract(grid)-.5-drift));
+        col+=vec3(.57,.48,.69)*night*dust*step(.79,seed)*.5;
+        gl_FragColor=vec4(col,1.);
+      }`;
+    const program=gl.createProgram()!;
+    for(const [type,source] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]] as const){
+      const shader=gl.createShader(type)!;
+      gl.shaderSource(shader,source);gl.compileShader(shader);gl.attachShader(program,shader);
+    }
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const point=gl.getAttribLocation(program,'point');
+    gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+    const locations=Object.fromEntries(['size','tint','night','time'].map(name=>[name,gl.getUniformLocation(program,name)]));
+    const stops=[
+      ['.hero',[.03,.12,.12,0]],['.studio',[.23,.09,.36,0]],
+      ['.specific',[.18,.115,.052,0]],['.chapter-section',[.12,.08,.17,0]],
+      ['.breathing-band',[.105,.095,.28,1]],['.install-stage',[.12,.08,.19,.5]]
+    ] as const;
+    let offsets:number[]=[];
+    let frame=0;
+    let timer=0;
+    function paint(now:number){
+      frame=0;
+      if(document.hidden)return;
+      const y=scrollY+innerHeight*.45;
+      let i=0;
+      while(i<offsets.length-2 && y>offsets[i+1]) i++;
+      const t=Math.min(1,Math.max(0,(y-offsets[i])/Math.max(1,offsets[i+1]-offsets[i])));
+      const mix=t*t*(3-2*t);
+      const color=stops[i][1].map((v,k)=>v+(stops[i+1][1][k]-v)*mix);
+      gl.uniform2f(locations.size,canvas.width,canvas.height);
+      gl.uniform3f(locations.tint,color[0],color[1],color[2]);
+      gl.uniform1f(locations.night,color[3]);gl.uniform1f(locations.time,motion.matches?0:(now/11000)%600);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      if(color[3]>.02 && !motion.matches) timer=window.setTimeout(schedule,80);
+    }
+    function schedule(){clearTimeout(timer);if(!frame&&!document.hidden)frame=requestAnimationFrame(paint);}
+    function layout(){
+      const density=Math.min(devicePixelRatio,2)*.45;
+      canvas.width=Math.round(innerWidth*density);canvas.height=Math.round(innerHeight*density);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      offsets=stops.map(([selector])=>document.querySelector(selector)!.getBoundingClientRect().top+scrollY);
+      schedule();
+    }
+    new ResizeObserver(layout).observe(document.querySelector('main')!);
+    window.addEventListener('resize',layout);
+    window.addEventListener('scroll',schedule,{passive:true});
+    document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',schedule);
+    layout();
+  }
+  if(gl)setup(gl);
+</script>

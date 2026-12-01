@@ -1,0 +1,207 @@
+{
+  "scenarios": [
+    {
+      "id": "racing_thoughts",
+      "title": "My mind is racing at 2 AM",
+      "tracks": {
+        "Serena": {
+          "url": "/serena-racing-thoughts.mp3",
+          "seconds": 127
+        },
+        "Andrew": {
+          "url": "/audio/racing_thoughts/andrew.mp3",
+          "seconds": 126
+        },
+        "Ollie": {
+          "url": "/audio/racing_thoughts/ollie.mp3",
+          "seconds": 109
+        },
+        "Ada": {
+          "url": "/audio/racing_thoughts/ada.mp3",
+          "seconds": 118
+        }
+      }
+    },
+    {
+      "id": "replaying_a_conversation",
+      "title": "I keep replaying a conversation",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/replaying_a_conversation/serena.mp3",
+          "seconds": 116
+        },
+        "Andrew": {
+          "url": "/audio/replaying_a_conversation/andrew.mp3",
+          "seconds": 120
+        },
+        "Ollie": {
+          "url": "/audio/replaying_a_conversation/ollie.mp3",
+          "seconds": 102
+        },
+        "Ada": {
+          "url": "/audio/replaying_a_conversation/ada.mp3",
+          "seconds": 109
+        }
+      }
+    },
+    {
+      "id": "sunday_work_stress",
+      "title": "It’s Sunday and I’m already at work",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/sunday_work_stress/serena.mp3",
+          "seconds": 113
+        },
+        "Andrew": {
+          "url": "/audio/sunday_work_stress/andrew.mp3",
+          "seconds": 127
+        },
+        "Ollie": {
+          "url": "/audio/sunday_work_stress/ollie.mp3",
+          "seconds": 106
+        },
+        "Ada": {
+          "url": "/audio/sunday_work_stress/ada.mp3",
+          "seconds": 113
+        }
+      }
+    },
+    {
+      "id": "counting_the_hours",
+      "title": "I woke up at 3 AM counting hours",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/counting_the_hours/serena.mp3",
+          "seconds": 115
+        },
+        "Andrew": {
+          "url": "/audio/counting_the_hours/andrew.mp3",
+          "seconds": 120
+        },
+        "Ollie": {
+          "url": "/audio/counting_the_hours/ollie.mp3",
+          "seconds": 106
+        },
+        "Ada": {
+          "url": "/audio/counting_the_hours/ada.mp3",
+          "seconds": 111
+        }
+      }
+    },
+    {
+      "id": "wired_after_work",
+      "title": "I’m home but I’m still wound up",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/wired_after_work/serena.mp3",
+          "seconds": 123
+        },
+        "Andrew": {
+          "url": "/audio/wired_after_work/andrew.mp3",
+          "seconds": 131
+        },
+        "Ollie": {
+          "url": "/audio/wired_after_work/ollie.mp3",
+          "seconds": 109
+        },
+        "Ada": {
+          "url": "/audio/wired_after_work/ada.mp3",
+          "seconds": 114
+        }
+      }
+    },
+    {
+      "id": "big_day_nerves",
+      "title": "Tomorrow is a big day",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/big_day_nerves/serena.mp3",
+          "seconds": 129
+        },
+        "Andrew": {
+          "url": "/audio/big_day_nerves/andrew.mp3",
+          "seconds": 122
+        },
+        "Ollie": {
+          "url": "/audio/big_day_nerves/ollie.mp3",
+          "seconds": 108
+        },
+        "Ada": {
+          "url": "/audio/big_day_nerves/ada.mp3",
+          "seconds": 116
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "permission",
+      "title": "The 2 AM Permission Slip",
+      "quote": "It’s 2 AM. I remembered Evie’s field trip slip, then her lunch, then everything else she needs for school.",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/permission/serena.mp3",
+          "seconds": 16
+        },
+        "Andrew": {
+          "url": "/audio/permission/andrew.mp3",
+          "seconds": 18
+        },
+        "Ollie": {
+          "url": "/audio/permission/ollie.mp3",
+          "seconds": 12
+        },
+        "Ada": {
+          "url": "/audio/permission/ada.mp3",
+          "seconds": 13
+        }
+      }
+    },
+    {
+      "id": "reply",
+      "title": "The Unread Reply",
+      "quote": "I sent a proposal to Marco. I keep imagining three different answers and what I’ll have to say to each one.",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/reply/serena.mp3",
+          "seconds": 15
+        },
+        "Andrew": {
+          "url": "/audio/reply/andrew.mp3",
+          "seconds": 16
+        },
+        "Ollie": {
+          "url": "/audio/reply/ollie.mp3",
+          "seconds": 11
+        },
+        "Ada": {
+          "url": "/audio/reply/ada.mp3",
+          "seconds": 12
+        }
+      }
+    },
+    {
+      "id": "call",
+      "title": "The Late-Night Call",
+      "quote": "My mom, Linda, said I sounded rushed. It’s midnight and I keep picking up my phone to call her back.",
+      "tracks": {
+        "Serena": {
+          "url": "/audio/call/serena.mp3",
+          "seconds": 13
+        },
+        "Andrew": {
+          "url": "/audio/call/andrew.mp3",
+          "seconds": 14
+        },
+        "Ollie": {
+          "url": "/audio/call/ollie.mp3",
+          "seconds": 8
+        },
+        "Ada": {
+          "url": "/audio/call/ada.mp3",
+          "seconds": 10
+        }
+      }
+    }
+  ]
+}

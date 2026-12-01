@@ -1,0 +1,32 @@
+---
+import ThoughtBuilder from './ThoughtBuilder.astro';
+import library from '../data/previews.json';
+interface Props { stores: { name:string; label:string; image:string; url:string }[] }
+const {stores} = Astro.props;
+const voices = [['Serena','Soft & calm','American'],['Andrew','Deep & steady','American'],['Ollie','Warm','British'],['Ada','Gentle','British']];
+---
+<div class="studio-entry">
+<section class="studio" id="preview" tabindex="-1" aria-labelledby="studio-title">
+  <p class="eyebrow">Preview studio</p><h2 id="studio-title">What’s on your mind tonight?</h2>
+  <div class="studio-options">
+    <fieldset><legend>Choose your scenario</legend><div class="pills">{library.scenarios.map((s,i)=><button data-scenario={s.id} aria-pressed={i===0}>{s.title}</button>)}</div></fieldset>
+    <fieldset id="voices"><legend>Choose your guide</legend><div class="guides">{voices.map(([name,tone,accent],i)=><button data-guide={name} aria-pressed={i===0}><strong>{name}</strong><span>{tone}</span><small aria-label={accent}>{accent === "American" ? "US" : "UK"}</small></button>)}</div></fieldset>
+  </div>
+  <div class="transport">
+    <button id="transport-button" aria-label="Play preview"><span aria-hidden="true">▶</span></button>
+    <div class="track-body"><p id="track-title" aria-live="polite"></p><canvas id="wave" width="640" height="44" aria-hidden="true"></canvas>
+    <div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" step="0.1" value="0" min="0" aria-label="Playback position"/><span id="total"></span></div></div>
+    <audio id="studio-audio" preload="none"></audio>
+  </div>
+  <p id="studio-status" role="status"></p>
+  <div class="install-line"><p>Ready for a full 15-, 25-, or 40-minute session built around your exact situation?</p><div class="badges">{stores.map(s=><a href={s.url} data-store={s.name}><img src={s.image} alt={s.label}/></a>)}</div></div>
+</section>
+</div>
+<section class="specific" aria-labelledby="specific-title">
+  <p class="eyebrow">Built around your words</p><h2 id="specific-title">Hear the difference.</h2>
+  <div class="pills example-tabs" role="group" aria-label="Personal example">{library.examples.map((e,i)=><button data-example={e.id} aria-pressed={i===0}>{e.title}</button>)}</div>
+  <div class="comparison"><div><h3>Generic sleep track</h3><blockquote>“Let go of your daily stress and drift into peace…”</blockquote></div>
+  <div><h3>Built around your words</h3><blockquote id="example-quote" aria-live="polite"></blockquote><button id="example-play"></button></div></div>
+  <ThoughtBuilder />
+</section>
+<script>import '../scripts/studio';</script>

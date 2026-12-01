@@ -1,3 +1,7 @@
-# Cloudflare Pages redirects
-# Lowercase alias for the case-sensitive /Privacy route.
-/privacy  /Privacy  301
+# Preserve store and app links with either spelling.
+/privacy /Privacy/ 301
+/privacy/ /Privacy/ 301
+/terms /Terms/ 301
+/terms/ /Terms/ 301
+/explore /book/ 301
+/explore/ /book/ 301

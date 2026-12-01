@@ -1,4 +1,5 @@
 ---
+import {stores} from "../data/stores";
 /**
  * Download Fallback Page
  *
@@ -25,7 +26,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flex flex-col gap-4">
         <!-- App Store button -->
         <a
-          href="https://apps.apple.com/us/app/mesmer-ai-hypnosis-sleep/id6752903286"
+          href={stores[0].url}
           id="ios-btn"
           class="flex items-center justify-center gap-3 px-6 py-4 bg-dark-700 hover:bg-dark-800 border border-cream-100/10 rounded-xl transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-accent/50"
           target="_blank"
@@ -39,7 +40,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <!-- Play Store button -->
         <a
-          href="https://play.google.com/store/apps/details?id=com.mesmerhypnosis.ambitiousdesignlab"
+          href={stores[1].url}
           id="android-btn"
           class="flex items-center justify-center gap-3 px-6 py-4 bg-dark-700 hover:bg-dark-800 border border-cream-100/10 rounded-xl transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-accent/50"
           target="_blank"
@@ -67,6 +68,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <script>
+  import {deviceStore} from "../data/stores";
+  const destination = deviceStore();
+  if (destination) location.replace(destination.url);
   // GA4 store-tap tracking for download page.
   // Links use target="_blank", so navigation is never blocked; gtag sends
   // the event via sendBeacon in the background. Guarded so it never throws

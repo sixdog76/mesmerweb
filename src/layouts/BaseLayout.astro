@@ -49,7 +49,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "MobileApplication",
+      "@type": ["SoftwareApplication", "MobileApplication"],
       "name": "Mesmer",
       "operatingSystem": "iOS, Android",
       "applicationCategory": "HealthApplication",
@@ -61,7 +61,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
     <!-- Preload critical assets -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

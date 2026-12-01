@@ -1,0 +1,31 @@
+<div class="thought-builder" id="your-words">
+  <label for="thought">Type your 2 AM thought.</label>
+  <textarea id="thought" rows="2" maxlength="480" placeholder="Or type what’s on your mind tonight…" autocomplete="off"></textarea>
+  <div class="pills suggestions" role="group" aria-label="Try a thought">
+    <button>I’m rehearsing tomorrow’s meeting.</button><button>I keep checking the clock.</button><button>I wish I’d called my sister.</button>
+  </div>
+  <div class="comparison"><div><h3>Generic sleep track</h3><blockquote>“Take a deep breath and let your worries go.”</blockquote></div>
+    <div><h3>Your script preview</h3><blockquote id="thought-script" aria-live="polite">Start with the words that are keeping you awake.</blockquote>
+    <a class="gold" href="/download/" data-download>Generate the full 25-minute audio in the app →</a></div>
+  </div>
+</div>
+<script>
+  const thought=document.querySelector<HTMLTextAreaElement>('#thought')!;
+  const script=document.querySelector<HTMLElement>('#thought-script')!;
+  const empty=script.textContent;
+  let timer=0;
+  function update(){
+    const words=thought.value.trim();
+    const ending=/clock|hour|sleep|awake/i.test(words)
+      ? 'Feel where the pillow meets your cheek. For this breath, you can let the clock keep its own time.'
+      : /meeting|tomorrow|work/i.test(words)
+      ? 'Notice the weight of your shoulders against the bed. The next moment you need to prepare for can wait through this exhale.'
+      : 'Feel the surface beneath you. Give the words a little space as you breathe out, and let your attention settle here.';
+    script.textContent=words?'Let that thought arrive in your own words. “'+words+'” '+ending:empty;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)script.animate([{opacity:.55},{opacity:1}],{duration:350});
+  }
+  thought.addEventListener('input',()=>{clearTimeout(timer);timer=window.setTimeout(update,220);});
+  document.querySelectorAll<HTMLButtonElement>('.suggestions button').forEach(button=>{
+    button.onclick=()=>{clearTimeout(timer);thought.value=button.textContent!.trim();update();thought.focus();};
+  });
+</script>

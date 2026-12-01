@@ -1,0 +1,85 @@
+<div class="orb-stage" aria-hidden="true"><canvas class="orb" width="800" height="600"></canvas></div>
+<script>
+  // Paint the filaments once. Breathing and pointer drift use compositor transforms.
+  const orb = document.querySelector<HTMLCanvasElement>('.orb')!;
+  const context = orb.getContext('2d');
+  if (context) {
+    const ctx = context;
+    const density = Math.min(devicePixelRatio, 2);
+    orb.width = 800*density;
+    orb.height = 600*density;
+    ctx.scale(density,density);
+    ctx.translate(400, 300);
+    // A translucent illuminated core beneath the etched filaments.
+    const core=ctx.createRadialGradient(-65,-72,5,0,0,190);
+    core.addColorStop(0,'#8cf0ef50');core.addColorStop(.32,'#7569ba77');
+    core.addColorStop(.68,'#352548ac');core.addColorStop(.93,'#bc837549');
+    core.addColorStop(1,'#d4b5db0a');
+    ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,188,0,2*Math.PI);ctx.fill();
+    const light = ctx.createLinearGradient(-198, -70, 194, 35);
+    light.addColorStop(0, '#a7ffef');
+    light.addColorStop(.23, '#69cfeb');
+    light.addColorStop(.48, '#a99dea');
+    light.addColorStop(.71, '#ddabd2');
+    light.addColorStop(.90, '#ffcb85');
+    light.addColorStop(1, '#fff1ba');
+    ctx.strokeStyle = light;
+    ctx.globalCompositeOperation = 'lighter';
+    // Layers of translucent aurora inside the spherical surface.
+    ctx.save();
+    ctx.beginPath();ctx.arc(0,0,182,0,2*Math.PI);ctx.clip();
+    for(let layer=0;layer<3;layer++) {
+      ctx.save();ctx.rotate(-.55+layer*.52);
+      for(let strand=0;strand<30;strand++) {
+        const offset=strand*1.65;
+        ctx.globalAlpha=.055+.035*Math.sin(strand*Math.PI/30);
+        ctx.lineWidth=1.65;
+        ctx.beginPath();ctx.moveTo(-200,38-offset*.48);
+        ctx.bezierCurveTo(-90,-140+offset,45,120-offset,199,-48+offset*.4);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    for (let band = 0; band <= 150; band++) {
+      const latitude = Math.PI * (band / 150 - .5);
+      ctx.beginPath();
+      for (let step = 0; step <= 240; step++) {
+        const angle = Math.PI * step / 120;
+        const twist = latitude + .27 * Math.cos(latitude) * Math.sin(2 * angle + 2.1 * latitude);
+        const radius = 185 + 6 * Math.sin(3 * angle + latitude) * Math.cos(latitude);
+        const x = radius * Math.cos(twist) * Math.cos(angle);
+        const z = radius * Math.cos(twist) * Math.sin(angle);
+        const y = radius * Math.sin(twist) * .82 + z * .55;
+        const screenX = x * .89 - y * .46;
+        const screenY = x * .46 + y * .89;
+        if (step === 0) ctx.moveTo(screenX, screenY);
+        else ctx.lineTo(screenX, screenY);
+      }
+      ctx.closePath();
+      ctx.lineWidth = band % 14 === 0 ? 1.6 : .86;
+      ctx.globalAlpha = .29 + .18 * Math.cos(latitude * 5);
+      ctx.stroke();
+    }
+  }
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const rain = document.querySelector<HTMLVideoElement>('#rain')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection?.saveData;
+  let visible = false;
+  function syncMotion() {
+    const animate = visible && !document.hidden && !reduced.matches;
+    hero.classList.toggle('moving', animate);
+    if (animate && !saveData) {
+      if (!rain.hasAttribute('src')) rain.src = '/video.mp4';
+      rain.play().catch(() => {});
+    } else rain.pause();
+  }
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncMotion(); }).observe(hero);
+  document.addEventListener('visibilitychange', syncMotion);
+  reduced.addEventListener('change', syncMotion);
+  hero.addEventListener('pointermove', event => {
+    if (!visible || reduced.matches || event.pointerType !== 'mouse') return;
+    hero.style.setProperty('--drift', ((event.clientX / hero.clientWidth - .5) * 14) + 'px');
+  });
+</script>

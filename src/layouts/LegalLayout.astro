@@ -5,6 +5,7 @@
  * - Back link to home
  * - Consistent with main site aesthetic
  */
+import '../styles/flagship.css';
 import Analytics from '../components/Analytics.astro';
 
 interface Props {
@@ -28,10 +29,10 @@ const { title, lastUpdated } = Astro.props;
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="bg-dark-900 text-cream-100 font-sans antialiased">
+  <body class="legal bg-dark-900 text-cream-100 font-sans antialiased">
     <main class="min-h-screen py-16 px-6">
       <article class="max-w-3xl mx-auto">
         <!-- Back link -->
@@ -61,29 +62,11 @@ const { title, lastUpdated } = Astro.props;
               <a href="/Terms" class="hover:text-cream-100 transition-colors duration-300">Terms</a>
               <a href="/Privacy" class="hover:text-cream-100 transition-colors duration-300">Privacy</a>
             </div>
-            <span>© 2025 Mesmer LLC</span>
+            <span>© 2026 Mesmer LLC</span>
           </div>
         </footer>
       </article>
     </main>
 
-    <style>
-      /* Prose styling for legal content */
-      .prose h2 {
-        @apply text-xl font-medium text-cream-100 mt-12 mb-4;
-      }
-      .prose p {
-        @apply text-body text-cream-200 mb-6;
-      }
-      .prose ul {
-        @apply list-disc list-inside space-y-2 text-cream-200 mb-6;
-      }
-      .prose a {
-        @apply text-accent hover:text-accent-light underline underline-offset-2;
-      }
-      .prose strong {
-        @apply font-medium text-cream-100;
-      }
-    </style>
   </body>
 </html>

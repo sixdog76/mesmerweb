@@ -1,16 +1,6 @@
----
-/**
- * SignupForm
- *
- * Email-capture form that POSTs { email } to our own /api/subscribe Pages
- * Function (which forwards to Kit server-side — the Kit key never reaches the
- * browser). Shows inline success/error messages and disables the button while
- * the request is in flight. Vanilla JS, no framework.
- */
----
-
-<form id="signup-form" class="flex flex-col gap-3" novalidate>
-  <div class="flex flex-col sm:flex-row gap-3">
+<form id="signup-form" class="flex flex-col gap-3" method="post" action="/api/subscribe">
+  <label for="signup-email">Email address</label>
+  <div class="form-row flex flex-col sm:flex-row gap-3">
     <input
       type="email"
       id="signup-email"
@@ -25,17 +15,13 @@
       id="signup-submit"
       class="px-6 py-3 rounded-xl bg-accent hover:bg-accent-dark text-cream-100 font-medium transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-accent/50 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
     >
-      Send me the guide
+      Get the free guide
     </button>
   </div>
 
-  <!-- Small print -->
-  <p class="text-sm text-cream-300/70">
-    One email with the guide. Unsubscribe anytime.
-  </p>
-
   <!-- Inline status message (aria-live so screen readers announce it) -->
   <p id="signup-message" class="text-sm hidden" role="status" aria-live="polite"></p>
+  <a hidden class="download-guide" id="guide-download" href="/First_Descent_Free_Guide.pdf" download>Download First Descent (PDF)</a>
 </form>
 
 <script>
@@ -55,6 +41,8 @@
     event.preventDefault();
     if (!input || !button) return;
 
+    if (button.disabled) return;
+    const download = document.querySelector<HTMLAnchorElement>('#guide-download');
     const email = input.value.trim();
     if (!email) {
       showMessage('Please enter your email address.', false);
@@ -63,7 +51,7 @@
 
     const original = button.textContent;
     button.disabled = true;
-    button.textContent = 'Sending…';
+    button.textContent = 'Saving…';
     message?.classList.add('hidden');
 
     try {
@@ -75,7 +63,13 @@
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.ok) {
-        showMessage('Check your inbox — the guide is on its way.', true);
+        showMessage('Your guide is ready.', true);
+        if (download) {
+          download.hidden = false;
+          input.closest('.form-row')?.setAttribute('hidden', '');
+          form?.querySelector('label')?.setAttribute('hidden', '');
+          download.focus();
+        }
         form?.reset();
       } else {
         showMessage(data.error || 'Something went wrong. Please try again.', false);

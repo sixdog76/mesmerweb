@@ -1,0 +1,43 @@
+<section id="breathwork" class="breathing-band" aria-labelledby="breath-title">
+  <div><p class="eyebrow">Guided breathwork</p><h2 id="breath-title">One round of <em>4‑7‑8.</em></h2>
+  <p>Inhale for 4 seconds, hold for 7, then exhale for 8. Follow the ring at your own pace.</p>
+  <button id="breath-toggle" class="gold">Try 1 round (19 seconds)</button></div>
+  <div class="breath-face"><div class="breath-ring" aria-hidden="true"></div><div class="breath-cue"><span role="status" id="breath-phase">Ready</span><span aria-hidden="true" id="breath-count"></span></div></div>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#breath-toggle')!;
+  const label = document.querySelector<HTMLElement>('#breath-phase')!;
+  const count = document.querySelector<HTMLElement>('#breath-count')!;
+  const ring = document.querySelector<HTMLElement>('.breath-ring')!;
+  let started: number | null = null;
+  let timer = 0;
+  function finish(complete:boolean) {
+    clearTimeout(timer);
+    started = null;
+    label.textContent = complete ? 'Round complete' : 'Ready';
+    count.textContent = '';
+    ring.style.removeProperty('transform');
+    delete ring.dataset.phase;
+    button.textContent = complete ? 'Try another round' : 'Try 1 round (19 seconds)';
+  }
+  function tick() {
+    if(started === null) return;
+    const elapsed = (performance.now()-started)/1000;
+    if(elapsed >= 19) { finish(true); return; }
+    const phase = elapsed < 4 ? 'Inhale' : elapsed < 11 ? 'Hold' : 'Exhale';
+    const end = elapsed < 4 ? 4 : elapsed < 11 ? 11 : 19;
+    if(label.textContent !== phase) {label.textContent = phase;ring.dataset.phase=phase;}
+    count.textContent = String(Math.ceil(end-elapsed));
+    const fraction = elapsed < 4 ? elapsed/4 : elapsed < 11 ? 1 : (19-elapsed)/8;
+    const smooth = fraction*fraction*(3-2*fraction);
+    ring.style.transform = 'scale('+(.71+.29*smooth)+')';
+    timer = window.setTimeout(tick,100);
+  }
+  button.onclick = () => {
+    if(started !== null) { finish(false); return; }
+    started = performance.now();
+    button.textContent = 'End round';
+    tick();
+  };
+  document.addEventListener('visibilitychange', () => { if(document.hidden && started !== null) finish(false); });
+</script>

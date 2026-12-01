@@ -1,0 +1,56 @@
+---
+const chapters = [
+  ['preview','Instant 2-minute previews','Start with what’s keeping you up. Pick a scenario and hear a guide right away, without signing up.','The guided preview scenario selector'],
+  ['voices','American & British guides','Hear Serena, Andrew, Ollie, and Ada. Choose the voice you’d like to follow tonight.','The guide voice selection screen'],
+  ['custom','Written in your own words','Tell Mesmer what happened and what you want to feel. Choose a 15-, 25-, or 40-minute session, then save it offline to keep.','A session builder with a personal goal in the listener’s own words'],
+  ['library','100+ curated sessions & series','Browse sessions for deep sleep, anxiety, confidence, focus, and habits. Return to a favorite or follow a series.','The Mesmer Explore library'],
+  ['breath','Breathwork, meditations & soundscapes','Follow a 4-7-8 breathing ring, settle into a Body Scan, or listen to 4 Hz Delta and 14 Hz Beta binaural soundscapes.','The 4-7-8 breathing guide in Mesmer'],
+];
+---
+<section id="showcase" class="chapter-section" aria-labelledby="show-title">
+  <p class="eyebrow">Inside the app</p><h2 id="show-title">A closer look at <em>Mesmer.</em></h2>
+  <div class="chapter-layout">
+    <div class="pinned-stage" aria-hidden="true"><div class="phone">{chapters.map(([id],i)=><img src={'/showcase/'+id+'.webp'} loading="lazy" alt="" class:list={[{current:i===0}]} />)}</div></div>
+    <div class="chapters" tabindex="0" aria-label="App showcase chapters">{chapters.map(([id,title,body,alt],i)=><article id={'chapter-'+id}>
+      <div class="mobile-phone phone"><img src={'/showcase/'+id+'.webp'} alt={alt} loading="lazy"/></div>
+      <h3>{title}</h3><p>{body}</p>{i===4 && <a href="#breathwork">Try one breathing round</a>}
+    </article>)}</div>
+  </div>
+  <div class="chapter-controls"><button id="prev-chapter" aria-label="Previous chapter">‹</button><span id="chapter-count">1 / 5</span><button id="next-chapter" aria-label="Next chapter">›</button></div>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('#showcase')!;
+  const rail = section.querySelector<HTMLElement>('.chapters')!;
+  const chapters = Array.from(rail.querySelectorAll('article'));
+  const screens = Array.from(section.querySelectorAll('.pinned-stage img'));
+  const previous = section.querySelector<HTMLButtonElement>('#prev-chapter')!;
+  const next = section.querySelector<HTMLButtonElement>('#next-chapter')!;
+  const mobile = matchMedia('(max-width:700px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  let index = 0;
+  function update() {
+    const distances = chapters.map(chapter => {
+      const rect = chapter.getBoundingClientRect();
+      return Math.abs(mobile.matches ? rect.left - rail.getBoundingClientRect().left : rect.top + rect.height / 2 - innerHeight / 2);
+    });
+    index = distances.indexOf(Math.min(...distances));
+    screens.forEach((image,i) => image.classList.toggle('current', i === index));
+    previous.disabled = index === 0;
+    next.disabled = index === chapters.length - 1;
+    document.querySelector('#chapter-count')!.textContent = (index+1)+' / '+chapters.length;
+  }
+  function step(offset:number) {
+    const chapter = chapters[index+offset];
+    if (chapter) rail.scrollTo({left:chapter.offsetLeft-chapters[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
+  }
+  previous.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  rail.addEventListener('scroll',update,{passive:true});
+  const observer = new IntersectionObserver(([entry]) => {
+    if(entry.isIntersecting) {window.addEventListener('scroll',update,{passive:true});update();}
+    else window.removeEventListener('scroll',update);
+  });
+  observer.observe(section);
+  window.addEventListener('resize',update);
+  update();
+</script>
